@@ -45,4 +45,6 @@ fs.writeFileSync('dist/robots.txt','User-agent: *\nAllow: /\n');
 // Keep the complete game isolated; only its compiled public files enter the website.
 execFileSync(process.platform==='win32'?'npm.cmd':'npm',['run','build'],{cwd:'lantern_lane',stdio:'inherit'});
 fs.cpSync('lantern_lane/dist','dist/lantern_lane',{recursive:true});
+// Publish the standalone preview without adding it to the site navigation.
+fs.cpSync('previews/moo',path.join(dist,'moo'),{recursive:true});
 console.log(`Built Home, About, Blog, Pi Health, Prayer Partners, Hetherau Crossing, 404, and ${posts.length} Markdown posts.`);

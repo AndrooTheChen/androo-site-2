@@ -20,9 +20,15 @@ console.log(`Verified ${html.length} HTML files, internal links, all ${postFiles
 const gameDir='dist/lantern_lane';
 const gameHtml=fs.readFileSync(path.join(gameDir,'index.html'),'utf8');
 assert(gameHtml.includes('<title>Hetherau Crossing · Lantern Lane</title>'));
-for(const file of html.filter(f=>!f.startsWith(gameDir+'/'))){
+const previewHtml=path.join('dist','moo','index.html');
+for(const file of html.filter(file=>file!==previewHtml&&!file.startsWith(path.normalize(gameDir)+path.sep))){
  const text=fs.readFileSync(file,'utf8');
  assert(/<a href="\/lantern_lane\/"[^>]*target="_blank"[^>]*rel="noopener noreferrer"/.test(text),file+': game opens in its own tab');
+}
+assert.match(fs.readFileSync(previewHtml,'utf8'),/<meta name="robots" content="noindex,\s*nofollow">/);
+for(const file of html.filter(file=>file!==previewHtml)){
+ const text=fs.readFileSync(file,'utf8');
+ assert(!/\bhref\s*=\s*["']\/?moo(?:[/?#"']|$)/i.test(text),file+': wedding preview must stay unlisted');
 }
 for(const prefix of ['/lantern_lane/','/androo-site-2/lantern_lane/']){
  for(const [,asset] of gameHtml.matchAll(/(?:href|src)="([^"#]+)"/g)){
