@@ -74,7 +74,7 @@
       pointer-events: none;
       mask-image: linear-gradient(180deg, transparent 3rem, rgb(0 0 0 / 45%) 7rem, #000 14rem);
       transform-origin: left 58%;
-      transform: translateY(calc(var(--scene-progress) * -7cqh)) scale(calc(.75 + var(--scene-progress) * .64), calc(1 + var(--scene-progress) * .1));
+      transform: translateY(calc(var(--scene-progress) * -7cqh)) scale(min(1, calc(.75 + var(--scene-progress) * .64)), calc(1 + var(--scene-progress) * .1));
       filter: blur(.7px);
     }
     .hero-trees__picture {
@@ -109,7 +109,7 @@
         width: var(--pine-width);
         height: calc(var(--pine-width) * 1.5);
         background-image: url('assets/photos/hero-mobile.webp');
-        mask-image: linear-gradient(#000 40%, rgb(0 0 0 / 60%) 48%, transparent 59%);
+        mask-image: linear-gradient(#000 46%, rgb(0 0 0 / 65%) 53%, transparent 59.5%);
         clip-path: var(--mobile-pine-outline);
       }
     }
