@@ -9,7 +9,9 @@
   <title>Andrew &amp; Glory | Our Wedding</title>
   <link rel="stylesheet" href="wedding.css">
   <link rel="stylesheet" href="hero-trees.css">
+  <link rel="stylesheet" href="wedding-countdown.css">
   <script defer src="wedding.js"></script>
+  <script defer src="wedding-countdown.js"></script>
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to content</a>
@@ -38,6 +40,7 @@
         <div class="hero-title">
           <p class="eyebrow">The wedding of</p>
           <h1 id="couple-names">Andrew <span><em>&amp;</em> Glory</span></h1>
+          <p class="hero-wedding-date">June 26, 2027</p>
         </div>
         <div class="hero-trees" aria-hidden="true">
           <div class="hero-trees__picture"></div>
@@ -75,9 +78,24 @@
         <div class="day-copy">
           <p class="eyebrow">Wedding details</p>
           <h2 id="day-heading">The wedding <em>day.</em></h2>
-          <p>We’ll share our wedding plans here as the details come together.</p>
+          <p class="wedding-date">
+            <time id="wedding-start" datetime="2027-06-26T16:00:00-07:00">Saturday, June 26, 2027
+              <span>4:00 p.m. Pacific time</span>
+            </time>
+          </p>
+          <div class="wedding-countdown" data-wedding-countdown>
+            <div role="timer" aria-label="Time until the wedding" data-countdown-units hidden>
+              <dl class="countdown-units">
+                <div><dt>Days</dt><dd data-countdown-part="days"></dd></div>
+                <div><dt>Hours</dt><dd data-countdown-part="hours"></dd></div>
+                <div><dt>Minutes</dt><dd data-countdown-part="minutes"></dd></div>
+                <div><dt>Seconds</dt><dd data-countdown-part="seconds"></dd></div>
+              </dl>
+            </div>
+            <p class="countdown-complete" data-countdown-complete hidden>It’s time to celebrate!</p>
+          </div>
           <dl class="day-details">
-            <div><dt>Ceremony &amp; reception</dt><dd>Date, venue, and schedule to come.</dd></div>
+            <div><dt>Ceremony &amp; reception</dt><dd>Venue and schedule to come.</dd></div>
             <div><dt>Getting there</dt><dd>Check back for travel and parking details.</dd></div>
           </dl>
         </div>

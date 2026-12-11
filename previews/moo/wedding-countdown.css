@@ -1,0 +1,57 @@
+.hero-wedding-date {
+  margin-top: clamp(.65rem, 1.7vw, 1.4rem);
+  font-size: clamp(1rem, 1.45vw, 1.2rem);
+  font-weight: 650;
+  letter-spacing: .12em;
+  text-shadow: 0 1px 12px rgb(251 248 240 / 80%);
+}
+
+.day-copy > p.wedding-date {
+  max-width: none;
+}
+
+.wedding-date time {
+  font: 400 clamp(1.22rem, 2vw, 1.55rem)/1.2 var(--serif);
+}
+
+.wedding-date span {
+  display: block;
+  margin-top: .35rem;
+  color: #f0ead9;
+  font: 1rem/1.4 var(--sans);
+}
+
+.countdown-units {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 23rem;
+  margin-top: 1.2rem;
+  padding-block: .85rem;
+  border-block: 1px solid rgb(251 248 240 / 43%);
+}
+
+.countdown-units > div {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+}
+
+.countdown-units > div + div {
+  border-inline-start: 1px solid rgb(251 248 240 / 30%);
+}
+
+.countdown-units dd {
+  font: clamp(1.6rem, 3.1vw, 2.45rem)/1 var(--serif);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.countdown-units dt {
+  margin-top: .3rem;
+  color: #f0ead9;
+  font-size: .875rem;
+}
+
+.countdown-complete {
+  margin-top: 1.2rem;
+  font: italic 1.5rem/1.2 var(--serif);
+}
