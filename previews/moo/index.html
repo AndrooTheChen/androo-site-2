@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Celebrate the wedding of Andrew and Glory. Explore wedding details and see photos from their engagement.">
+  <meta name="description" content="Celebrate the wedding of Andrew and Glory. Explore wedding details and meet the wedding party.">
   <meta name="theme-color" content="#f5f0e5">
   <meta name="robots" content="noindex, nofollow">
   <title>Andrew &amp; Glory | Our Wedding</title>
@@ -18,7 +18,7 @@
     <nav class="site-nav" id="site-nav" aria-label="Main navigation">
       <a href="#welcome">Welcome</a>
       <a href="#the-day">The Day</a>
-      <a href="#photos">Photos</a>
+      <a href="#wedding-party">Wedding Party</a>
       <a href="#faq">FAQ</a>
     </nav>
     <div class="header-actions">
@@ -84,8 +84,8 @@
       </div>
     </section>
 
-    <section id="photos" aria-labelledby="gallery-heading">
-      <div class="gallery-scene" data-scroll-scene>
+    <section id="wedding-party" aria-labelledby="wedding-party-heading">
+      <div class="gallery-scene" id="photos" data-scroll-scene>
         <div class="gallery-stage" data-scene-stage>
           <picture class="gallery-scene-picture">
             <source media="(orientation: portrait)" srcset="assets/photos/twirl-mobile.webp">
@@ -94,23 +94,64 @@
           <div class="gallery-scene-shade" aria-hidden="true"></div>
           <div class="gallery-scene-inner content-width">
             <div class="gallery-scene-copy">
-              <p class="eyebrow">Our engagement</p>
-              <h2 id="gallery-heading">An October<br><em>to remember.</em></h2>
+              <h2 id="wedding-party-heading">Groomsmen<br><em>&amp; Bridesmaids</em></h2>
+              <a class="party-link" href="#party-lineup">See the lineup</a>
             </div>
           </div>
         </div>
       </div>
-      <div class="gallery section-pad">
-        <div class="photo-grid content-width">
-          <figure class="gallery-photo photo-window">
-            <img class="photo-layer" data-parallax="0.10" src="assets/photos/gallery-01.webp" alt="Andrew kneeling to propose to Glory in a golden meadow beyond the water" loading="lazy">
-          </figure>
-          <figure class="gallery-photo photo-window">
-            <img class="photo-layer" data-parallax="0.13" src="assets/photos/gallery-02.webp" alt="Glory smiling while Andrew kisses her on the forehead" loading="lazy">
-          </figure>
-          <figure class="gallery-photo photo-window">
-            <img class="photo-layer" data-parallax="0.09" src="assets/photos/gallery-03.webp" alt="A close-up of Andrew and Glory’s hands and the engagement ring" loading="lazy">
-          </figure>
+      <div class="party-roster section-pad" id="party-lineup">
+        <div class="party-columns content-width">
+          <section class="party-group" data-wedding-party="groomsmen" aria-labelledby="groomsmen-heading">
+            <h3 id="groomsmen-heading">Groomsmen</h3>
+            <ul class="party-list">
+              <li>
+                <div class="party-portrait"><img src="assets/pokemon/197.png" alt="" loading="lazy"></div>
+                <p>Umbreon</p>
+              </li>
+              <li>
+                <div class="party-portrait"><img src="assets/pokemon/448.png" alt="" loading="lazy"></div>
+                <p>Lucario</p>
+              </li>
+              <li>
+                <div class="party-portrait"><img src="assets/pokemon/6.png" alt="" loading="lazy"></div>
+                <p>Charizard</p>
+              </li>
+              <li>
+                <div class="party-portrait"><img src="assets/pokemon/658.png" alt="" loading="lazy"></div>
+                <p>Greninja</p>
+              </li>
+              <li>
+                <div class="party-portrait"><img src="assets/pokemon/94.png" alt="" loading="lazy"></div>
+                <p>Gengar</p>
+              </li>
+            </ul>
+          </section>
+          <section class="party-group" data-wedding-party="bridesmaids" aria-labelledby="bridesmaids-heading">
+            <h3 id="bridesmaids-heading">Bridesmaids</h3>
+            <ul class="party-list">
+              <li>
+                <div class="party-portrait"><img src="assets/pokemon/133.png" alt="" loading="lazy"></div>
+                <p>Eevee</p>
+              </li>
+              <li>
+                <div class="party-portrait"><img src="assets/pokemon/175.png" alt="" loading="lazy"></div>
+                <p>Togepi</p>
+              </li>
+              <li>
+                <div class="party-portrait"><img src="assets/pokemon/700.png" alt="" loading="lazy"></div>
+                <p>Sylveon</p>
+              </li>
+              <li>
+                <div class="party-portrait"><img src="assets/pokemon/10103.png" alt="" loading="lazy"></div>
+                <p>Alolan Vulpix</p>
+              </li>
+              <li>
+                <div class="party-portrait"><img src="assets/pokemon/39.png" alt="" loading="lazy"></div>
+                <p>Jigglypuff</p>
+              </li>
+            </ul>
+          </section>
         </div>
       </div>
     </section>

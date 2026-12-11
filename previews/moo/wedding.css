@@ -162,16 +162,19 @@ h2 em { font-weight: inherit; }
   transform: translateY(calc(var(--scene-progress) * clamp(2.5rem, 8svh, 5rem)));
   opacity: clamp(0, calc(2 - var(--scene-progress) * 2.2), 1);
 }
-.gallery-scene-copy .eyebrow { margin-bottom: 1.2rem; }
-.gallery-scene-copy h2 { font-size: clamp(2.8rem, 5.2vw, 5.15rem); }
-.gallery { position: relative; z-index: 1; margin-top: calc(-1 * clamp(4rem, 14svh, 8rem)); padding-top: clamp(3.4rem, 8vw, 7.5rem); background: var(--cream); }
-.photo-grid { display: grid; grid-template-columns: 1.08fr 1fr .79fr; gap: clamp(.75rem, 2.2vw, 2.2rem); align-items: start; }
-.gallery-photo { aspect-ratio: 4 / 5; background: #c2b394; }
-.gallery-photo:nth-child(2) { margin-top: 12%; }
-.gallery-photo:nth-child(3) { margin-top: 31%; }
-.gallery-photo:nth-child(1) img { --photo-position: 50% 60%; }
-.gallery-photo:nth-child(2) img { --photo-position: 50% 46%; }
-.gallery-photo:nth-child(3) img { --photo-position: 45% 58%; }
+.gallery-scene-copy:focus-within { opacity: 1; }
+.gallery-scene-copy h2 { font-size: clamp(2rem, 3.7vw, 4.45rem); }
+.party-link { display: inline-block; margin-top: 1rem; padding-block: .4rem; font-size: .875rem; font-weight: 600; text-underline-offset: .32em; }
+.party-link:hover { text-decoration-thickness: 2px; }
+.party-roster { position: relative; z-index: 1; margin-top: calc(-1 * clamp(4rem, 14svh, 8rem)); padding-top: clamp(3.4rem, 8vw, 7.5rem); background: var(--cream); }
+.party-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.8rem, 6vw, 5rem); width: min(calc(100% - 2rem), 43rem); text-align: center; }
+.party-group { --portrait-background: #e6eadf; --portrait-border: #d3dbce; min-width: 0; }
+.party-group[data-wedding-party="bridesmaids"] { --portrait-background: #f2e8df; --portrait-border: #e7d9cc; }
+.party-group h3 { margin-bottom: clamp(1rem, 3vw, 2.1rem); font-size: clamp(1.4rem, 5vw, 3.55rem); line-height: 1; letter-spacing: -.05em; }
+.party-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.2rem, 3vw, 2.5rem); margin: 0; padding: 0; list-style: none; }
+.party-list p { margin-top: .6rem; font: 400 clamp(1.05rem, 2vw, 1.65rem)/1.25 var(--serif); }
+.party-portrait { display: grid; place-items: center; width: min(100%, 17rem); margin-inline: auto; aspect-ratio: 1; padding: 9%; border: 1px solid var(--portrait-border); border-radius: 46% 46% 3px 3px; background: var(--portrait-background); }
+.party-portrait img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 .35rem .35rem rgb(44 51 35 / 14%)); }
 
 .faq { border-top: 1px solid var(--rule); }
 .faq-inner { display: grid; grid-template-columns: 1fr 1.35fr; gap: clamp(2rem, 8vw, 8rem); }
@@ -250,8 +253,7 @@ h2 em { font-weight: inherit; }
   .day-copy { width: 100%; }
   .day > .photo-layer { --photo-position: 64% 45%; }
   .day-shade { background: linear-gradient(180deg, rgb(22 36 29 / 3%), rgb(23 38 30 / 72%) 41%, rgb(23 38 30 / 96%) 88%); }
-  .photo-grid { grid-template-columns: 1fr 1fr; gap: .8rem; }
-  .gallery-photo:nth-child(3) { grid-column: 1 / -1; justify-self: center; width: 52%; margin-top: 0; }
+  .party-columns { column-gap: clamp(.8rem, 4vw, 1.6rem); }
   .faq h2 { max-width: none; }
   .rsvp-copy { min-height: 0; }
   .rsvp-photo { min-height: clamp(18rem, 69vw, 25rem); }
@@ -263,7 +265,7 @@ h2 em { font-weight: inherit; }
   .gallery-scene-shade { background: linear-gradient(180deg, transparent 31%, rgb(21 33 26 / 32%) 58%, rgb(21 33 26 / 90%) 96%); }
   .gallery-scene-inner { align-items: flex-end; padding-block-end: clamp(4rem, 12svh, 6.5rem); }
   .gallery-scene-copy { width: 100%; }
-  .gallery-scene-copy h2 { font-size: clamp(3.1rem, 7vw, 5.15rem); }
+  .gallery-scene-copy h2 { font-size: clamp(2.45rem, 8.4vw, 4.55rem); }
 }
 
 @media (max-height: 620px) and (orientation: landscape) {
@@ -285,5 +287,5 @@ h2 em { font-weight: inherit; }
   [data-scene-stage] { position: relative; }
   .hero-picture, .hero-title, .gallery-scene-picture, .gallery-scene-copy, .photo-layer { transform: none; }
   .hero-title, .gallery-scene-copy { opacity: 1; }
-  .welcome, .gallery { margin-top: 0; }
+  .welcome, .party-roster { margin-top: 0; }
 }
