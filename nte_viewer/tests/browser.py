@@ -50,6 +50,7 @@ def exercise(browser, origin, mobile):
         expect(ui('#clipName')).to_have_text('Idle')
         print('preview', mobile, flush=True)
         first = shot("studio")
+        assert ui('#identity').evaluate('el => el.scrollWidth <= el.clientWidth')
         if mobile:
             cdp = page.context.new_cdp_session(page)
             previous = 0

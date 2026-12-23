@@ -601,6 +601,7 @@ noscript {
   }
   #source {
     top: calc(var(--top) + 49px);
+    max-width: calc(100vw - 2 * var(--gap) - 54px);
     font-size: 12px;
   }
   header,
@@ -702,6 +703,13 @@ noscript {
   }
 }
 @media (max-width: 370px) {
+  h1 {
+    font-size: 16px;
+    white-space: nowrap;
+  }
+  #open {
+    white-space: nowrap;
+  }
   :root {
     --gap: 9px;
   }
