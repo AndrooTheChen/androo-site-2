@@ -58,3 +58,7 @@ Push to `main` to run the existing Pages workflow, which installs, builds, check
 ## Raspberry Pi health
 
 The **Pi Health** navigation link opens the private dashboard directly using your Tailscale identity, with no endpoint to paste. The public `/health/` page also provides a preconfigured link. This is a read-only dashboard for host CPU, RAM, temperature, uptime, disks, Nextcloud and Afterglow. Live data comes directly from a private, identity-protected Tailscale endpoint. The public static site contains no readings or credentials. See [setup, security and operating notes](monitoring/README.md).
+
+## Mint Studio
+
+The standalone [Mint viewer](https://androochen.com/nte_viewer/) has no main-site navigation or game dependency. Open a local Mint model or explore the original controls preview. Run `npm ci` and `npm run viewer:build` to build just this page. See [viewer architecture, import formats, licensing and browser tests](nte_viewer/README.md).

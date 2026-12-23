@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e6eceb">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src blob: data:; img-src 'self' data: blob:">
+  <title>Mint Studio · NTE Character Viewer</title>
+  <link rel="icon" href="./mark.svg">
+  <link rel="stylesheet" href="./studio.css">
+  <script type="module" src="./viewer.js"></script>
+</head>
+<body>
+  <main>
+    <canvas id="stage" tabindex="0" aria-label="3D stage. Drag to orbit, pinch or scroll to zoom. Press question mark for controls."></canvas>
+    <div class="chrome">
+      <header>
+        <div class="brand"><img src="./mark.svg" alt=""><div><h1>Mint Studio</h1><span>NTE Character Viewer</span></div></div>
+        <div class="actions">
+          <button id="open" class="primary" data-pane="model" data-icon="FolderOpen">Open Mint</button>
+          <button id="shot" class="glass" data-icon="Camera" aria-label="Save screenshot"></button>
+          <button id="hide" class="glass" data-icon="EyeOff" aria-label="Hide interface"></button>
+          <button id="theme" class="glass" data-icon="Moon" aria-label="Dark theme"></button>
+        </div>
+      </header>
+      <div id="source"><i></i><span id="identity">Studio preview</span></div>
+      <div id="tools">
+        <button class="glass" id="lock" data-icon="LockOpen" aria-pressed="false" aria-label="Lock camera"></button>
+        <button class="glass" id="reset" data-icon="Scan" aria-label="Reset camera"></button>
+        <button class="glass" id="help" data-pane="help" data-icon="CircleHelp" aria-label="Controls and credits"></button>
+      </div>
+      <section id="inspector" class="glass" hidden aria-labelledby="title">
+        <div class="heading"><h2 id="title"></h2><button id="close" data-icon="X" aria-label="Close panel"></button></div>
+        <div id="content">
+          <div id="model" hidden>
+            <p id="modelNote">The studio bot is a controls preview. Open your own copy of Mint to replace it.</p>
+            <button class="primary full" id="choose" data-icon="FolderOpen">Choose files</button>
+            <a href="https://www.aplaybox.com/details/model/jlThXlKZdLwM" target="_blank" rel="noreferrer">Mint MMD release on PlayBox ↗</a>
+            <p>Drop a GLB or a ZIP containing a PMX or PMD and its textures. Include VMD files for motion. Multiple models load as outfits.</p>
+            <label id="variants" hidden>Model file<select id="files"></select></label>
+            <div class="note"><span data-icon="ShieldCheck"></span>Local files only. Nothing is uploaded.</div>
+            <p>Credit 异环/矩阵映画 · © Hotta Studio. Follow the release terms. No redistribution.</p>
+            <div id="localSave" hidden>
+              <button class="soft full" id="save">Remember on this device</button>
+              <p>Saves this set of model, texture and motion files in this browser for the next visit.</p>
+            </div>
+            <button class="soft full" id="forget" hidden>Forget saved files</button>
+            <dl id="stats"></dl>
+            <button class="soft full" id="unload" hidden>Unload model</button>
+          </div>
+          <div id="motion" hidden>
+            <input type="search" id="clipFilter" aria-label="Find motion" placeholder="Find motion" hidden>
+            <div id="clips" class="choices"></div>
+            <p id="motionHint"></p>
+            <button class="soft full" data-icon="Plus" id="addMotion">Add motion</button>
+          </div>
+          <div id="face" hidden>
+            <div class="choices" id="framing"><button data-frame="full">Full body</button><button data-frame="face">Face</button></div>
+            <p id="noFace">This model has no expression morphs.</p>
+            <input type="search" id="faceFilter" aria-label="Find expression" placeholder="Find expression" hidden>
+            <div id="morphs"></div>
+            <button id="clearFace" class="soft full">Reset expressions</button>
+          </div>
+          <div id="outfit" hidden>
+            <div id="wardrobe" class="choices"></div>
+            <div id="layers"></div>
+            <p id="outfitHint"></p>
+            <button class="soft full" id="addOutfit" data-icon="Plus">Add outfit</button>
+          </div>
+          <div id="lights" hidden>
+            <div class="choices" id="rigs">
+              <button data-rig="Day" data-icon="Sun">Day</button><button data-rig="Dusk" data-icon="Sunset">Dusk</button><button data-rig="Night" data-icon="Moon">Night</button>
+            </div>
+            <div id="lightSliders"></div>
+            <label>Ground shadow<input type="checkbox" checked id="shadow"></label>
+          </div>
+          <div id="scene" hidden>
+            <h3>Background</h3><div id="swatches"></div>
+            <label>Custom color<input type="color" id="color" value="#e6eceb"></label>
+            <label>Floor rings<input type="checkbox" id="rings" checked></label>
+            <label>Shading<select id="shading"><option>Original</option><option>Toon</option><option>Clay</option><option>Wireframe</option></select></label>
+            <label>Show skeleton<input type="checkbox" id="bones"></label>
+            <div id="fov"></div>
+            <label>Transparent PNG<input type="checkbox" id="alpha"></label>
+          </div>
+          <div id="helpPage" hidden>
+            <dl>
+              <dt>Rotate</dt><dd>Drag or arrow keys</dd>
+              <dt>Pan</dt><dd>Two fingers or Shift + drag</dd>
+              <dt>Zoom</dt><dd>Pinch, scroll or + / −</dd>
+              <dt>Reset / lock</dt><dd>R / L</dd>
+              <dt>Play or pause</dt><dd>Space</dd>
+              <dt>Step one frame</dt><dd>, / .</dd>
+              <dt>Change speed</dt><dd>[ / ]</dd>
+              <dt>Hide / restore UI</dt><dd>H</dd>
+              <dt>Save PNG</dt><dd>P</dd>
+            </dl>
+            <p>Independent fan viewer inspired by <a href="https://lacrivrs.studio-webviewer.cc/" target="_blank" rel="noreferrer">Lacriverse</a>. Unaffiliated with Hotta Studio or Perfect World Games. No game assets included.</p>
+            <a href="./licenses.txt" target="_blank" rel="noreferrer">Software credits ↗</a>
+          </div>
+        </div>
+      </section>
+      <footer>
+        <div id="transport" class="glass">
+          <button id="play" aria-label="Play" data-icon="Play"></button>
+          <button id="clip" data-pane="motion"><span id="clipName">Idle</span><span data-icon="ChevronDown"></span></button>
+          <button id="back" data-icon="StepBack" aria-label="Previous frame"></button>
+          <input id="time" type="range" aria-label="Timeline" min="0" max="1" step="any" value="0">
+          <output id="clock">0:00.0 / 0:04.0</output>
+          <button id="forward" data-icon="StepForward" aria-label="Next frame"></button>
+          <select id="speed" aria-label="Playback speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+          <button id="loop" aria-pressed="true" aria-label="Loop" data-icon="Repeat2"></button>
+        </div>
+        <nav class="glass" aria-label="Studio tools">
+          <button data-pane="model" data-icon="Box">Model</button>
+          <button data-pane="motion" data-icon="Clapperboard">Motion</button>
+          <button data-pane="face" data-icon="Smile">Expressions</button>
+          <button data-pane="outfit" data-icon="Shirt">Outfit</button>
+          <button data-pane="lights" data-icon="Sun">Lighting</button>
+          <button data-pane="scene" data-icon="SlidersHorizontal">Scene</button>
+        </nav>
+      </footer>
+    </div>
+    <button id="show" class="glass" data-icon="Eye" aria-label="Show interface" hidden></button>
+    <div id="message" role="status" hidden></div>
+    <div id="drop" hidden>Open local Mint files</div>
+    <input type="file" multiple id="input" hidden>
+    <noscript>This viewer needs JavaScript and WebGL 2.</noscript>
+  </main>
+</body>
+</html>

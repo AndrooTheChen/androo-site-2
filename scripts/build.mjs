@@ -48,3 +48,5 @@ fs.cpSync('lantern_lane/dist','dist/lantern_lane',{recursive:true});
 // Publish the standalone preview without adding it to the site navigation.
 fs.cpSync('previews/moo',path.join(dist,'moo'),{recursive:true});
 console.log(`Built Home, About, Blog, Pi Health, Prayer Partners, Hetherau Crossing, 404, and ${posts.length} Markdown posts.`);
+// Independent, unlisted Three.js application. Its loader never imports the game.
+await import('../nte_viewer/build.mjs');

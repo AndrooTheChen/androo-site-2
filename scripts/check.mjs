@@ -21,7 +21,8 @@ const gameDir='dist/lantern_lane';
 const gameHtml=fs.readFileSync(path.join(gameDir,'index.html'),'utf8');
 assert(gameHtml.includes('<title>Hetherau Crossing · Lantern Lane</title>'));
 const previewHtml=path.join('dist','moo','index.html');
-for(const file of html.filter(file=>file!==previewHtml&&!file.startsWith(path.normalize(gameDir)+path.sep))){
+const studioHtml=path.join('dist','nte_viewer','index.html');
+for(const file of html.filter(file=>file!==studioHtml&&file!==previewHtml&&!file.startsWith(path.normalize(gameDir)+path.sep))){
  const text=fs.readFileSync(file,'utf8');
  assert(/<a href="\/lantern_lane\/"[^>]*target="_blank"[^>]*rel="noopener noreferrer"/.test(text),file+': game opens in its own tab');
 }
@@ -46,3 +47,13 @@ for(const entry of Object.values(manifest)){
 }
 assert(!fs.existsSync(path.join(gameDir,'src')),'Only compiled game files are published.');
 console.log('Verified game navigation, isolated publish output, and assets under both domain and repository subpaths.');
+
+const studio=fs.readFileSync(studioHtml,'utf8');
+for(const [,asset] of studio.matchAll(/(?:href|src)="([^"#]+)"/g)){
+ if(asset.startsWith('https://'))continue;
+ assert(asset.startsWith('./')&&!asset.includes('..'), 'Expected relative viewer asset: '+asset);
+ assert(fs.existsSync(path.join('dist','nte_viewer',asset)), 'Missing viewer asset: '+asset);
+}
+assert(!studio.includes('lantern_lane'));
+assert(!walk('dist/nte_viewer').some(file=>/\.(glb|pmx|pmd|vmd|zip)$/i.test(file)));
+console.log('Verified standalone Mint viewer files and local-only model policy.');
