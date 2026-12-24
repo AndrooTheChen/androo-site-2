@@ -18,13 +18,13 @@
       <header>
         <div class="brand"><img src="./mark.svg" alt=""><div><h1>Mint Studio</h1><span>NTE Character Viewer</span></div></div>
         <div class="actions">
-          <button id="open" class="primary" data-pane="model" data-icon="FolderOpen">Open Mint</button>
+          <button id="open" class="primary" data-pane="model" data-icon="FolderOpen">Models</button>
           <button id="shot" class="glass" data-icon="Camera" aria-label="Save screenshot"></button>
           <button id="hide" class="glass" data-icon="EyeOff" aria-label="Hide interface"></button>
           <button id="theme" class="glass" data-icon="Moon" aria-label="Dark theme"></button>
         </div>
       </header>
-      <div id="source"><i></i><span id="identity">Studio preview</span></div>
+      <div id="source"><i></i><strong id="character">Mint</strong><span id="identity">Studio preview</span></div>
       <div id="tools">
         <button class="glass" id="lock" data-icon="LockOpen" aria-pressed="false" aria-label="Lock camera"></button>
         <button class="glass" id="reset" data-icon="Scan" aria-label="Reset camera"></button>
@@ -34,13 +34,18 @@
         <div class="heading"><h2 id="title"></h2><button id="close" data-icon="X" aria-label="Close panel"></button></div>
         <div id="content">
           <div id="model" hidden>
-            <p id="modelNote">The studio bot is a controls preview. Open your own copy of Mint to replace it.</p>
+            <div id="characters" class="choices" role="group" aria-label="Character">
+              <button data-character="mint" aria-pressed="true">Mint</button>
+              <button data-character="nitsa" aria-pressed="false">Nitsa</button>
+            </div>
+            <p id="modelNote">Choose a character, then open a model you have permission to use.</p>
             <button class="primary full" id="choose" data-icon="FolderOpen">Choose files</button>
-            <a href="https://www.aplaybox.com/details/model/jlThXlKZdLwM" target="_blank" rel="noreferrer">Mint MMD release on PlayBox ↗</a>
-            <p>Drop a GLB or a ZIP containing a PMX or PMD and its textures. Include VMD files for motion. Multiple models load as outfits.</p>
+            <button class="soft full" id="pickFolder" data-icon="FolderOpen" hidden>Choose folder</button>
+            <a id="release" target="_blank" rel="noreferrer"></a>
+            <p>Open a GLB or a ZIP with a PMX or PMD and its textures. Include VMD files for motion. Load each character separately. Extra models become outfits.</p>
             <label id="variants" hidden>Model file<select id="files"></select></label>
             <div class="note"><span data-icon="ShieldCheck"></span>Local files only. Nothing is uploaded.</div>
-            <p>Credit 异环/矩阵映画 · © Hotta Studio. Follow the release terms. No redistribution.</p>
+            <p>模型：异环/矩阵映画 · © Hotta Studio. PlayBox lists video production only and prohibits redistribution. Check the terms before use.</p>
             <div id="localSave" hidden>
               <button class="soft full" id="save">Remember on this device</button>
               <p>Saves this set of model, texture and motion files in this browser for the next visit.</p>
@@ -124,8 +129,9 @@
     </div>
     <button id="show" class="glass" data-icon="Eye" aria-label="Show interface" hidden></button>
     <div id="message" role="status" hidden></div>
-    <div id="drop" hidden>Open local Mint files</div>
+    <div id="drop" hidden>Open local model files</div>
     <input type="file" multiple id="input" hidden>
+    <input type="file" multiple webkitdirectory id="directory" hidden>
     <noscript>This viewer needs JavaScript and WebGL 2.</noscript>
   </main>
 </body>

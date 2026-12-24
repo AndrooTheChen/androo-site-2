@@ -810,7 +810,20 @@ noscript {
     padding: 0 15px 14px;
   }
 }
-#choose + a {
+#characters button {
+  flex: 1;
+}
+#characters button[data-loaded]::after {
+  content: '';
+  height: 6px;
+  width: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+#pickFolder {
+  margin-top: 7px;
+}
+#release {
   display: inline-block;
   margin-top: 14px;
 }

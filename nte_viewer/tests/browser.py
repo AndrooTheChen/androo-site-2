@@ -1,6 +1,7 @@
 """Run after npm run build from the repository root with Python Playwright."""
 import os
 import threading
+import tempfile
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -48,6 +49,7 @@ def exercise(browser, origin, mobile):
 
     try:
         expect(ui('#clipName')).to_have_text('Idle')
+        expect(ui('#character')).to_have_text('Mint')
         print('preview', mobile, flush=True)
         first = shot("studio")
         assert ui('#identity').evaluate('el => el.scrollWidth <= el.clientWidth')
@@ -149,6 +151,45 @@ def exercise(browser, origin, mobile):
         expect(ui('#identity')).to_have_text('model.pmx', timeout=15000)
         expect(ui('#clipName')).to_have_text('test.vmd')
         tap('#open')
+        expect(ui('[data-character=mint]')).to_have_attribute('aria-pressed','true')
+        expect(ui('#release')).to_have_attribute('href', 'https://www.aplaybox.com/details/model/jlThXlKZdLwM')
+        tap('[data-character=nitsa]')
+        expect(ui('#identity')).to_contain_text('Preview bot')
+        expect(ui('#character')).to_have_text('Nitsa')
+        expect(ui('#release')).to_have_attribute('href', 'https://www.aplaybox.com/details/model/5ovELNiyg7Dy')
+        expect(ui('#forget')).to_be_hidden()
+        shot('characters')
+        if mobile:
+            upload('second.glb', glb())
+        else:
+            # Remove the source after import. Subsequent slot changes and
+            # browser saves should use the imported bytes.
+            with tempfile.TemporaryDirectory() as folder:
+                Path(folder, 'second.glb').write_bytes(glb())
+                ui('#directory').set_input_files(folder)
+                expect(ui('#identity')).to_have_text('second.glb')
+        expect(ui('#identity')).to_have_text('second.glb')
+        expect(ui('#clipName')).to_have_text('Slide')
+        tap('#open')
+        tap('[data-character=mint]')
+        expect(ui('#identity')).to_have_text('model.pmx')
+        expect(ui('#clipName')).to_have_text('test.vmd')
+        expect(ui('#forget')).to_be_visible()
+        tap('[data-character=nitsa]')
+        expect(ui('#identity')).to_have_text('second.glb')
+        expect(ui('#clips button')).to_have_count(1)
+        expect(ui('#forget')).to_be_hidden()
+        tap('#save')
+        expect(ui('#forget')).to_be_visible()
+        page.reload()
+        expect(ui('#identity')).to_have_text('second.glb', timeout=15000)
+        expect(ui('#character')).to_have_text('Nitsa')
+        tap('#open')
+        tap('#forget')
+        expect(ui('#forget')).to_be_hidden()
+        tap('[data-character=mint]')
+        expect(ui('#identity')).to_have_text('model.pmx')
+        expect(ui('#forget')).to_be_visible()
         tap('#forget')
         expect(ui('#forget')).to_be_hidden()
         tap('#unload')

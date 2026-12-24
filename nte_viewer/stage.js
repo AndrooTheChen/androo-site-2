@@ -282,7 +282,8 @@ export class Stage {
     this.renderer.render(this.scene, this.camera);
     this.dirty = false;
   }
-  screenshot(transparent) {
+  screenshot(transparent, character) {
+    const filename = this.subject.preview ? 'studio-preview.png' : character + '.png';
     const { bg, contact, plane, rings } = this;
     const items = [bg, contact, plane, rings],
       visible = items.map((o) => o.visible);
@@ -291,7 +292,7 @@ export class Stage {
     this.renderer.domElement.toBlob((blob) => {
       if (!blob) return;
       const a = document.createElement('a');
-      a.download = this.subject.preview ? 'studio-preview.png' : 'mint.png';
+      a.download = filename;
       a.href = URL.createObjectURL(blob);
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 10000);

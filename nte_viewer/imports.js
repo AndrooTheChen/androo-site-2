@@ -29,14 +29,19 @@ export async function collect(files, motionOnly = false) {
     return true;
   };
   for (const file of files) {
-    if (file.size > MAX) throw Error('Select a file smaller than 256 MiB.');
-    if (/\.zip$/i.test(file.name)) {
+    if (!file.webkitRelativePath && /\.zip$/i.test(file.name)) {
+      if (file.size > MAX) throw Error('Select a file smaller than 256 MiB.');
       const { unzipSync } = await import('fflate');
       const members = unzipSync(new Uint8Array(await file.arrayBuffer()), {
         filter: (entry) => accept(entry.name, entry.originalSize),
       });
       for (const [name, data] of Object.entries(members)) entries.set(localPath(name), new Blob([data]));
-    } else if (accept(file.name, file.size)) entries.set(localPath(file.name), file);
+    } else if (accept(file.name, file.size)) {
+      // A browser File may still depend on a path on disk. Snapshot the bytes
+      // so switching back works even if the source folder has moved.
+      const path = localPath(file.webkitRelativePath || file.name);
+      entries.set(path, new Blob([await file.arrayBuffer()], { type: file.type }));
+    }
   }
   const models = [],
     motions = [];

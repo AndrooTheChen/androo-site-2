@@ -60,7 +60,7 @@ const icons = {
   X,
 };
 const panes = {
-  model: 'Open Mint',
+  model: 'Characters',
   motion: 'Motion',
   face: 'Expressions',
   outfit: 'Outfit',
@@ -68,6 +68,14 @@ const panes = {
   scene: 'Scene',
   help: 'Controls',
 };
+// Keep raw local files for quick switching. Only the current rig uses GPU resources.
+const characters = {
+  mint: { name: 'Mint', release: 'jlThXlKZdLwM' },
+  nitsa: { name: 'Nitsa', release: '5ovELNiyg7Dy' },
+};
+const savedKeys = new Set();
+const requested = () => Object.hasOwn(characters, location.hash.slice(1)) ? location.hash.slice(1) : null;
+let active = requested() || 'mint';
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const colors = ['#e6eceb', '#e8e7ed', '#f2dfcf', '#d4e4f5', '#24313b', '#10151c'];
 let stage,
@@ -281,7 +289,7 @@ function wardrobe() {
   }
   $('outfitHint').textContent = subject.preview
     ? 'Preview jackets for the studio bot.'
-    : 'Add another Mint model to switch between outfits. Clothing morphs appear under Expressions.';
+    : 'Add another ' + characters[active].name + ' model to switch outfits. Clothing morphs appear under Expressions.';
   $('addOutfit').hidden = !!subject.preview;
 }
 function expressions() {
@@ -317,7 +325,7 @@ function stats() {
     $('stats').append(element('dt', name), element('dd', count.toLocaleString()));
   }
 }
-function mount(source, collection, index) {
+function mount(source, collection, index, key = active, keepPanel = false) {
   const next = new Subject(source);
   try {
     stage.measure(next);
@@ -329,7 +337,10 @@ function mount(source, collection, index) {
     stage.unmount();
     subject.dispose();
   }
+  active = key;
   subject = next;
+  characters[key].session = next.preview ? null : { library: collection, modelIndex: index };
+  refreshCharacter();
   library = collection;
   modelIndex = index;
   $('clipFilter').value = $('faceFilter').value = '';
@@ -339,7 +350,7 @@ function mount(source, collection, index) {
   stage.skeleton.visible = $('bones').checked && !!subject.bones;
   $('identity').textContent = subject.name;
   $('modelNote').textContent = subject.preview
-    ? 'The studio bot is a controls preview. Open your own copy of Mint to replace it.'
+    ? 'The bot previews the controls. Open an authorized ' + characters[active].name + ' model to replace it.'
     : 'Local file · ' + subject.name;
   $('unload').hidden = $('localSave').hidden = !!subject.preview;
   $('variants').hidden = library.models.length < 2;
@@ -354,7 +365,8 @@ function mount(source, collection, index) {
   wardrobe();
   expressions();
   stats();
-  if (pane) toggle(null);
+  if (keepPanel && pane !== 'model') toggle('model');
+  if (!keepPanel && pane) toggle(null);
   resize();
   frameCamera('full');
   const warnings = [];
@@ -363,10 +375,10 @@ function mount(source, collection, index) {
   if (subject.skipped) warnings.push(subject.skipped + ' incompatible motions skipped.');
   status(warnings.join(' '));
 }
-async function task(work) {
+async function task(work, message = 'Opening local files…') {
   if (busy) return;
   busy = true;
-  status('Opening local files…', true);
+  status(message, true);
   try {
     await work();
   } catch (error) {
@@ -385,7 +397,7 @@ async function openFiles(files, kind) {
   await task(async () => {
     const added = await collect(files, kind === 'motion');
     if (!added.models.length) {
-      if (subject.preview) throw Error('Open a Mint model before adding motion.');
+      if (subject.preview) throw Error('Open a model before adding motion.');
       const current = subject,
         clips = [];
       for (const entry of added.motions) clips.push(...(await loadMotion(entry, current)));
@@ -404,26 +416,52 @@ async function openFiles(files, kind) {
     mount(await loadModel(added.models[0], next.motions), next, append ? library.models.length : 0);
   });
 }
-function saved(exists) {
-  $('forget').hidden = !exists;
-  $('save').textContent = exists ? 'Replace saved files' : 'Remember on this device';
+function refreshCharacter() {
+  const { name, release } = characters[active];
+  $('character').textContent = name;
+  $('drop').textContent = 'Open local ' + name + ' files';
+  $('release').href = 'https://www.aplaybox.com/details/model/' + release;
+  $('release').textContent = name + ' MMD release and terms ↗';
+  $('forget').hidden = !savedKeys.has(active);
+  $('save').textContent = savedKeys.has(active) ? 'Replace saved ' + name + ' files' : 'Remember on this device';
+  selected('[data-character]', (b) => b.dataset.character === active);
+  for (const button of all('[data-character]')) {
+    const key = button.dataset.character;
+    button.toggleAttribute('data-loaded', !!characters[key].session || savedKeys.has(key));
+  }
 }
-async function restoreSaved() {
-  let previous;
+
+async function switchCharacter(key, initial = false) {
+  if (!initial && active === key) return;
+  await task(async () => {
+    let files = characters[key].session;
+    if (!files && savedKeys.has(key)) files = await snapshot('get', key);
+    if (files) {
+      const { library: collection, modelIndex: index } = files;
+      const source = await loadModel(collection.models[index], collection.motions);
+      mount(source, collection, index, key, !initial);
+    } else if (!initial || key !== active) {
+      mount(preview(), { models: [], motions: [] }, 0, key, true);
+    } else {
+      status('');
+      if (requested() && !pane) toggle('model');
+    }
+    if (!initial) history.replaceState(null, '', '#' + key);
+    $('content').scrollTop = 0;
+  });
+}
+
+async function initializeCharacters() {
   try {
-    previous = await snapshot('get');
+    for (const key of await snapshot('getAllKeys')) savedKeys.add(key);
   } catch {
     $('save').disabled = true;
-    return;
   }
-  if (!previous) return;
-  saved(true);
-  if (subject.preview && !busy)
-    await task(async () => {
-      const { library: collection, modelIndex: index } = previous;
-      const source = await loadModel(collection.models[index], collection.motions);
-      mount(source, collection, index);
-    });
+  refreshCharacter();
+  if (subject.preview && !busy) {
+    const fallback = !savedKeys.has('mint') && savedKeys.has('nitsa') ? 'nitsa' : 'mint';
+    await switchCharacter(requested() || fallback, true);
+  }
 }
 function picker(kind) {
   mode = kind;
@@ -565,7 +603,7 @@ function bind() {
   $('color').oninput = () => setTheme($('color').value);
   $('close').onclick = () => toggle(null);
   $('hide').onclick = $('show').onclick = hideUI;
-  $('shot').onclick = () => stage.screenshot($('alpha').checked);
+  $('shot').onclick = () => stage.screenshot($('alpha').checked, active);
   $('reset').onclick = () => frameCamera('full');
   $('lock').onclick = lock;
   $('shadow').onchange = () => stage.setShadow($('shadow').checked);
@@ -597,7 +635,17 @@ function bind() {
   };
   window.addEventListener('pointerup', release);
   window.addEventListener('pointercancel', release);
+  for (const button of all('[data-character]')) {
+    button.onclick = () => switchCharacter(button.dataset.character);
+  }
+  window.addEventListener('hashchange', () => switchCharacter(requested() || 'mint'));
   $('choose').onclick = () => picker('model');
+  $('pickFolder').hidden = !('webkitdirectory' in $('directory'));
+  $('pickFolder').onclick = () => $('directory').click();
+  $('directory').onchange = () => {
+    openFiles([...$('directory').files], 'model');
+    $('directory').value = '';
+  };
   $('addMotion').onclick = () => picker('motion');
   $('addOutfit').onclick = () => picker('outfit');
   $('input').onchange = () => {
@@ -607,16 +655,18 @@ function bind() {
   $('files').onchange = () => switchModel($('files').selectedIndex);
   $('save').onclick = () =>
     task(async () => {
-      await snapshot('put', { library, modelIndex });
-      saved(true);
-      status('Saved in this browser. Mint will reopen on your next visit.');
-    });
+      await snapshot('put', active, { library, modelIndex });
+      savedKeys.add(active);
+      refreshCharacter();
+      status('Saved ' + characters[active].name + ' in this browser.');
+    }, 'Saving in this browser…');
   $('forget').onclick = () =>
     task(async () => {
-      await snapshot('delete');
-      saved(false);
-      status('Removed the saved copy from this browser.');
-    });
+      await snapshot('delete', active);
+      savedKeys.delete(active);
+      refreshCharacter();
+      status('Removed the saved copy of ' + characters[active].name + '.');
+    }, 'Removing saved files…');
   $('unload').onclick = () => {
     if (!busy) mount(preview(), { models: [], motions: [] }, 0);
   };
@@ -648,7 +698,7 @@ try {
   stage = new Stage($('stage'));
   bind();
   mount(preview(), library, 0);
-  restoreSaved();
+  initializeCharacters();
   requestAnimationFrame(draw);
 } catch (error) {
   console.error(error);

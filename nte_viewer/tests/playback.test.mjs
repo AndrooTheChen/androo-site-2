@@ -74,3 +74,15 @@ test('motion naming, invalid file recovery and unpacked limit', async () => {
   await assert.rejects(() => loadModel(pack.models[0], []), /binary glTF/);
   await assert.rejects(() => collect([{ name: 'huge.zip', size: 300 * 1024 ** 2 }]), /smaller/);
 });
+
+test('folder imports keep texture paths distinct across outfit subfolders', async () => {
+  const files = ['A/model.pmx', 'B/model.pmx', 'A/tex/eye.png', 'B/tex/eye.png'].map((path) => {
+    const file = new File([path], path.split('/').pop());
+    Object.defineProperty(file, 'webkitRelativePath', { value: path });
+    return file;
+  });
+  const { models } = await collect(files);
+  assert.deepEqual(models.map((m) => m.path), ['A/model.pmx', 'B/model.pmx']);
+  assert.equal(await models[0].entries.get('A/tex/eye.png').text(), 'A/tex/eye.png');
+  assert.equal(await models[1].entries.get('B/tex/eye.png').text(), 'B/tex/eye.png');
+});

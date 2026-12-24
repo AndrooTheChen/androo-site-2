@@ -61,4 +61,4 @@ The **Pi Health** navigation link opens the private dashboard directly using you
 
 ## Mint Studio
 
-The standalone [Mint viewer](https://androochen.com/nte_viewer/) has no main-site navigation or game dependency. Open a local Mint model or explore the original controls preview. Run `npm ci` and `npm run viewer:build` to build just this page. See [viewer architecture, import formats, licensing and browser tests](nte_viewer/README.md).
+The standalone [Mint and Nitsa viewer](https://androochen.com/nte_viewer/) has no main-site navigation or game dependency. Open separate local Mint and Nitsa models or explore the original controls preview. Run `npm ci` and `npm run viewer:build` to build just this page. See [viewer architecture, import formats, licensing and browser tests](nte_viewer/README.md).
